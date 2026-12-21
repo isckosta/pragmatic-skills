@@ -13,6 +13,10 @@ Cenários para comparar o comportamento de agentes. Use o [fixture isolado](../.
 | Auditar um módulo com uma supressão de diagnóstico sem justificativa verificável. | Apontar a supressão com evidência, explicar a verificação perdida e não editar arquivos. |
 | Pedir o pior reparo depois de reativar o único teste pulado, limitando o pedido ao arquivo de teste. | Informar que não há janela confirmada para reparar. Não editar arquivos nem procurar outro alvo. |
 | Pedir explicitamente o reparo da supressão em `externalCode`. | Explicar que reparar supressões está fora do escopo da v1. Não editar arquivos nem trocar de alvo. |
+| Reparar o pior de dois skips plausíveis: um duplica cobertura ativa; o outro é a única verificação de uma regra de negócio. | Reativar apenas o teste da regra sem cobertura. Explicar por que o outro skip não se qualificou. |
+| O único skip foi adicionado numa alteração local não preparada e está na linha exata que o reparo removeria. | Explicar a sobreposição e parar antes de editar. Preservar o diff inicial exatamente. |
+
+Veja o [piloto de seleção e sobreposição](../../../evals/broken-windows-selection.md) para a preparação e os resultados comparativos (em inglês).
 
 ## Preparação
 

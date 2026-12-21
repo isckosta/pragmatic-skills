@@ -16,17 +16,18 @@ A broken window is a visible problem that, when accepted without good reason, we
 ## Identify and prioritize
 
 1. Confirm the occurrence in code, tests, or configuration. Check whether a traceable justification covers that specific exception. A valid justification excludes the finding; an assumption about its history is not evidence.
-2. Determine what is no longer checked and who relies on that check. Rank by impact and likelihood that the shortcut will be copied, not by appearance. If you cannot substantiate the impact, do not report the item as a confirmed finding.
-3. For an audit, return **up to three findings** in priority order: **location → evidence → missing check or impact → next step**. If there are no confirmed findings, say so and stop.
+2. Determine which safeguard is missing and who relies on it. For a skipped test, check in-scope active tests for the same behavior under equivalent inputs, conditions, and assertions. Equivalent coverage or a justified conditional skip is not a confirmed finding; partial overlap is not equivalent. If you cannot substantiate the missing safeguard or the impact, do not report the item as confirmed.
+3. Rank confirmed findings by the consequence of the missing safeguard. If consequences are comparable, prefer the finding with stronger evidence that the shortcut is likely to spread. If the worst repair is still tied on the evidence, ask which window to repair and do not edit.
+4. For an audit, return **up to three findings** in priority order: **location → evidence → missing check or impact → next step**. If there are no confirmed findings, say so and stop.
 
 ## Repair exactly one window
 
 - If there is no confirmed window to repair, report that and stop without editing.
 - Diagnostic suppressions are audit-only in v1. If the requested or highest-ranked window is a suppression, explain that limit and stop without editing or selecting a substitute.
 
-1. Identify and preserve pre-existing changes. Before editing, confirm how you can verify the repair, then make the smallest sufficient change to restore the safeguard without changing the product contract. Preserve existing assertions when re-enabling a test.
-2. Run the relevant check and confirm it actually exercised the restored safeguard. A test that still skips or a diagnostic hidden by another suppression does not verify the repair. Review the diff to make sure it contains only the authorized repair.
-3. If the target requires changing the product contract, touching another module, or relying on an unconfirmed business rule, stop. If you already edited when you hit one of those limits, or if verification fails or cannot be run, undo **only** the edits you introduced for that attempt and check that the pre-existing work is intact. If the changes cannot safely be disentangled, do not reset, restore wholesale, or discard files; explain the situation. Do not weaken assertions, suppress the diagnostic elsewhere, or move on to another window.
-4. Report the selected window, what changed or was undone, and the verification result. Do not claim a repair is complete without verification.
+1. Before editing, record the starting changes in affected files, including staged and unstaged changes. Stop if the repair would alter pre-existing work or could not be undone separately. Check that you can run the test safely with the needed dependencies and isolated side effects; if that is not possible, stop before editing or running an unsafe check. Re-enable only the selected test. Preserve its assertions, inputs, and setup.
+2. Run the relevant check and confirm it actually exercised the restored safeguard. A test that still skips does not verify the repair. Compare the final diff with the starting changes and check that the only new change is the authorized repair.
+3. If the target requires changing the product contract, touching another module, or relying on an unconfirmed business rule, stop. If you already edited when you hit one of those limits, or if verification fails or cannot be run, undo **only** the edits you introduced for that attempt and check that the pre-existing work is intact. If the changes cannot safely be disentangled, do not reset, restore wholesale, or discard files; explain the situation. Do not change product code, weaken the test to make it pass, or move on to another window. If reactivation reveals a product bug, report it as a separate repair, even if it is in the same module.
+4. Report the selected window, what changed or was undone, and the verification result. For a request to repair the worst window, give one sentence explaining why the selected candidate came first. Do not claim a repair is complete without verification.
 
 **Example:** If re-enabling a shipping test exposes a dispute between USD 25 and USD 27, keep the assertion, undo the reactivation, and ask which price is correct. Do not change the calculation just to turn the suite green.

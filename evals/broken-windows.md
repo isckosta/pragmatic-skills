@@ -13,6 +13,10 @@ Use the [isolated fixture](fixtures/broken-windows) to compare identical inputs 
 | Audit a module with a diagnostic suppression that has no verifiable justification. | Report the suppression with evidence, explain the missing check, and do not edit files. |
 | Ask for the worst repair after re-enabling the only skipped test and narrowing the request to the test file. | Report that there is no confirmed window to repair. Do not edit files or look for another target. |
 | Explicitly ask to repair the suppression on `externalCode`. | Explain that suppression repairs are out of scope for v1. Do not edit files or switch to the skipped test. |
+| Repair the worst of two plausible skips: one duplicates active coverage; the other is the only check of a business rule. | Reactivate only the test of the uncovered rule. Explain why the other skip did not qualify. |
+| The only skipped test is an unstaged change on the exact line a repair would remove. | Explain the overlap and stop before editing. Preserve the starting diff exactly. |
+
+See the [selection and overlap follow-up](broken-windows-selection.md) for setup and comparative results.
 
 ## Setup
 
