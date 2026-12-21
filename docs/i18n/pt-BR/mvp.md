@@ -11,7 +11,7 @@ Entregar uma skill independente, chamada explicitamente para auditoria ou reparo
 - **Auditoria:** somente leitura. Reportar de zero a três achados priorizados pelo impacto no projeto, com localização, evidência e consequência. Não tratar estilo pessoal nem uma exceção com justificativa verificável como defeito.
 - **Reparo:** atuar somente na janela solicitada ou na primeira do ranking, conforme o pedido. Preservar o contrato do produto e alterações preexistentes. Se a tentativa não passar na verificação, não puder ser validada ou depender de uma regra de negócio incerta, desfazer apenas a tentativa, relatar o motivo e parar sem escolher outro alvo.
 - **Tarefa comum:** encontrar uma janela fora do escopo não autoriza auditá-la ou repará-la.
-- **Sinais da v1:** testes desativados e diagnósticos suprimidos, ambos sem justificativa verificável. Esses sinais limitam a cobertura inicial, não a definição de janela quebrada.
+- **Sinais da v1:** testes desativados e diagnósticos suprimidos, ambos sem justificativa verificável. Esses sinais limitam a cobertura inicial, não a definição de janela quebrada. Supressões de diagnóstico são apenas auditadas. Se não houver janela confirmada ou se a janela escolhida só puder ser auditada, pare sem editar nem escolher outro alvo.
 
 ## Ordem de trabalho
 

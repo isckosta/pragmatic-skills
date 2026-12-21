@@ -14,10 +14,10 @@ Um teste pulado sem explicação, por exemplo, pode deixar a suíte verde mesmo 
 
 | Modo | Exemplo de pedido | Resultado esperado |
 | --- | --- | --- |
-| Auditoria | “Audite este módulo.” | Até três achados priorizados, com localização, evidência e impacto. Nenhum arquivo é alterado. |
-| Reparo | “Conserte a pior janela deste módulo.” | Uma única correção, com a menor mudança suficiente. Se não for possível validá-la sem mudar o contrato do produto, o agente desfaz só a própria tentativa e explica o motivo. |
+| Auditoria | “Use a Broken Windows para auditar este módulo.” | Até três achados priorizados, com localização, evidência e impacto. Nenhum arquivo é alterado. |
+| Reparo | “Use a Broken Windows para reparar a pior janela deste módulo.” | Uma única correção, com a menor mudança suficiente. Se não for possível validá-la sem mudar o contrato do produto, o agente desfaz só a própria tentativa e explica o motivo. |
 
-Encontrar uma janela fora do escopo não autoriza auditá-la nem repará-la.
+Encontrar uma janela fora do escopo não autoriza auditá-la nem repará-la. Na v1, testes desativados podem ser reparados; supressões de diagnóstico podem apenas ser auditadas.
 
 ### Relação com o Minimal Diff
 
@@ -27,7 +27,7 @@ O [Minimal Diff](https://github.com/isckosta/minimal-diff) é uma skill compleme
 
 ## Estado do projeto
 
-A primeira versão experimental está disponível no [SKILL.md em inglês](../../../skills/broken-windows/SKILL.md), a versão de referência para agentes. Para usá-la, disponibilize o arquivo ao seu agente e peça explicitamente uma auditoria ou um reparo. Consulte o [desenho da primeira versão](mvp.md) e os [cenários de avaliação](broken-windows-evals.md). Ainda não há instalador nem resultados comparativos com agentes.
+A primeira versão experimental está disponível no [SKILL.md em inglês](../../../skills/broken-windows/SKILL.md), a versão de referência para agentes. Para usá-la, disponibilize o arquivo ao seu agente e peça explicitamente uma auditoria ou um reparo. Consulte o [desenho da primeira versão](mvp.md) e os [cenários de avaliação](broken-windows-evals.md). O [primeiro piloto comparativo](../../../evals/broken-windows-pilot.md) foi concluído (resultados em inglês). Ainda não há instalador nem versão estável.
 
 ## Como contribuir
 

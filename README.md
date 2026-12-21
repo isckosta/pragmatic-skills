@@ -14,10 +14,10 @@ For example, an unexplained skipped test can leave the suite green even though i
 
 | Mode | Example request | Expected outcome |
 | --- | --- | --- |
-| Audit | “Audit this module.” | Up to three prioritized findings, with location, evidence, and impact. No file changes. |
-| Repair | “Fix the worst broken window in this module.” | One repair, with the smallest sufficient change. If it cannot be verified without changing the product contract, the agent undoes only its own attempt and explains why. |
+| Audit | “Use Broken Windows to audit this module.” | Up to three prioritized findings, with location, evidence, and impact. No file changes. |
+| Repair | “Use Broken Windows to repair the worst window in this module.” | One repair, with the smallest sufficient change. If it cannot be verified without changing the product contract, the agent undoes only its own attempt and explains why. |
 
-Finding a broken window outside the task does not authorize auditing or repairing it.
+Finding a broken window outside the task does not authorize auditing or repairing it. In v1, disabled tests can be repaired; diagnostic suppressions can only be audited.
 
 ### Relationship to Minimal Diff
 
@@ -27,7 +27,7 @@ Finding a broken window outside the task does not authorize auditing or repairin
 
 ## Project status
 
-The first experimental version is available in [`skills/broken-windows/SKILL.md`](skills/broken-windows/SKILL.md). Give your agent access to that file and explicitly ask for an audit or a repair. See the [initial design](docs/mvp.md) and the [evaluation scenarios](evals/broken-windows.md). There is no installer or comparative agent evaluation yet.
+The first experimental version is available in [`skills/broken-windows/SKILL.md`](skills/broken-windows/SKILL.md). Give your agent access to that file and explicitly ask for an audit or a repair. See the [initial design](docs/mvp.md) and the [evaluation scenarios](evals/broken-windows.md). A [small comparative pilot](evals/broken-windows-pilot.md) has been completed. There is no installer or stable release yet.
 
 ## Contributing
 
