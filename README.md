@@ -33,7 +33,7 @@ The first experimental version is available in [`skills/broken-windows/SKILL.md`
 
 Open an [issue](https://github.com/isckosta/pragmatic-skills/issues) with a reproducible example. Include the request given to the agent, the expected and observed behavior, and any files that should have remained untouched. Use public or synthetic examples, without sensitive data.
 
-English is the source of truth for skills and documentation. Translations live under `docs/i18n/<locale>/` and link back to their English counterparts. Update the English version first and keep translations aligned. Localized skill references are documentation, not additional discoverable skills.
+English is the source of truth for skills and documentation. Skill files (`SKILL.md`) are maintained in English only. Documentation translations live under `docs/i18n/<locale>/` and link back to their English counterparts. Update the English documentation first and keep translations aligned.
 
 ## Reference and license
 

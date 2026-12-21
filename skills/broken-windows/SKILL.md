@@ -5,8 +5,6 @@ description: Use when the user explicitly requests a Broken Windows audit or ask
 
 # Broken Windows
 
-[Português (Brasil)](../../docs/i18n/pt-BR/broken-windows-skill.md)
-
 A broken window is a visible problem that, when accepted without good reason, weakens an important standard or sets a precedent for repeating a shortcut. The definition is broad; in this version, look only for skipped or disabled tests and suppressed diagnostics without verifiable justification.
 
 ## Choose the mode from the request

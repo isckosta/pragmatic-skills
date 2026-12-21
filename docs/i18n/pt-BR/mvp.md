@@ -16,5 +16,5 @@ Entregar uma skill independente, chamada explicitamente para auditoria ou reparo
 ## Ordem de trabalho
 
 1. Preparar um [fixture PHP com o container do Laravel](../../../evals/fixtures/broken-windows); ele não é uma aplicação Laravel completa.
-2. Disponibilizar a [primeira versão experimental da skill](broken-windows-skill.md) com gatilhos, exclusões, entregas e critérios de parada.
+2. Disponibilizar a [primeira versão experimental da skill](../../../skills/broken-windows/SKILL.md) com gatilhos, exclusões, entregas e critérios de parada.
 3. Comparar os [mesmos cenários](broken-windows-evals.md) com e sem instruções em sessões independentes. Só considerar a v1 validada quando os resultados demonstrarem os limites de auditoria e reparo, inclusive em tarefas fora do escopo.

@@ -8,7 +8,7 @@ Cada skill transforma um princípio de engenharia em instruções que um agente 
 
 ## Broken Windows
 
-[**Broken Windows**](broken-windows-skill.md) é a primeira skill do Pragmatic Skills. Ela ajuda a identificar problemas que, se aceitos sem justificativa, enfraquecem um padrão importante do projeto ou incentivam a repetição de um atalho.
+[**Broken Windows**](../../../skills/broken-windows/SKILL.md) é a primeira skill do Pragmatic Skills. Ela ajuda a identificar problemas que, se aceitos sem justificativa, enfraquecem um padrão importante do projeto ou incentivam a repetição de um atalho.
 
 Um teste pulado sem explicação, por exemplo, pode deixar a suíte verde mesmo quando uma regra importante não está mais sendo verificada. Testes desativados e diagnósticos suprimidos sem justificativa verificável são os primeiros sinais cobertos pelo desenho da v1, não os limites do conceito.
 
@@ -33,7 +33,7 @@ A primeira versão experimental está disponível no [SKILL.md em inglês](../..
 
 Abra uma [issue](https://github.com/isckosta/pragmatic-skills/issues) com um exemplo reproduzível. Descreva o pedido feito ao agente, o comportamento esperado, o que aconteceu e quais arquivos deveriam permanecer intocados. Use exemplos públicos ou sintéticos, sem dados sensíveis.
 
-O inglês é a versão de referência. As traduções ficam em `docs/i18n/<idioma>/` e apontam para os originais. A tradução da skill não é um segundo arquivo de descoberta automática.
+O inglês é a versão de referência. Os arquivos de skill (`SKILL.md`) são mantidos apenas em inglês. As traduções da documentação ficam em `docs/i18n/<idioma>/` e apontam para os originais.
 
 ## Referência e licença
 
