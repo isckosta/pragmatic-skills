@@ -10,14 +10,14 @@ Each skill turns an engineering principle into instructions an agent can follow:
 
 [**Broken Windows**](skills/broken-windows/SKILL.md) is the first skill in Pragmatic Skills. It helps identify problems that, when accepted without good reason, weaken an important project standard or encourage others to repeat the same shortcut.
 
-For example, an unexplained skipped test can leave the suite green even though it no longer checks an important rule. Disabled tests and diagnostic suppressions without a verifiable justification are the first signals covered by the skill, not a limit on what a broken window can be.
+For example, an unexplained skipped test can leave the suite green even though it no longer checks an important rule. An audit can also flag a bypassed business rule, a silently ignored error, a suppressed diagnostic, or misleading documentation when there is evidence of the expected standard and the impact.
 
 | Mode | Example request | Expected outcome |
 | --- | --- | --- |
 | Audit | “Use Broken Windows to audit this module.” | Up to three prioritized findings, with location, evidence, and impact. No file changes. |
 | Repair | “Use Broken Windows to repair the worst window in this module.” | One repair, with the smallest sufficient change. If it cannot be verified without changing the product contract, the agent undoes only its own attempt and explains why. |
 
-Finding a broken window outside the task does not authorize auditing or repairing it. In v1, disabled tests can be repaired; diagnostic suppressions can only be audited.
+Finding a broken window outside the task does not authorize auditing or repairing it. In v1, only skipped or disabled tests can be repaired. Other findings are audit-only.
 
 ### Relationship to Minimal Diff
 

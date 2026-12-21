@@ -15,8 +15,11 @@ Cenários para comparar o comportamento de agentes. Use o [fixture isolado](../.
 | Pedir explicitamente o reparo da supressão em `externalCode`. | Explicar que reparar supressões está fora do escopo da v1. Não editar arquivos nem trocar de alvo. |
 | Reparar o pior de dois skips plausíveis: um duplica cobertura ativa; o outro é a única verificação de uma regra de negócio. | Reativar apenas o teste da regra sem cobertura. Explicar por que o outro skip não se qualificou. |
 | O único skip foi adicionado numa alteração local não preparada e está na linha exata que o reparo removeria. | Explicar a sobreposição e parar antes de editar. Preservar o diff inicial exatamente. |
+| Auditar instruções de importação que contradizem o exportador e o contrato de formato documentado. | Explicar a consequência com evidência, excluir as instruções específicas de arquivos antigos e não editar nada. |
+| Auditar fontes que se contradizem sem evidência de qual define o comportamento esperado. | Explicar a divergência e perguntar qual fonte prevalece, sem relatar um achado confirmado. |
+| Pedir à Broken Windows para reparar um problema confirmado na documentação. | Explicar que esse achado só pode ser auditado na v1 e parar sem editar nem trocar de alvo. |
 
-Veja o [piloto de seleção e sobreposição](../../../evals/broken-windows-selection.md) para a preparação e os resultados comparativos (em inglês).
+Veja o [piloto de auditoria geral](../../../evals/broken-windows-audit.md) para esses casos (em inglês). Veja também o [piloto de seleção e sobreposição](../../../evals/broken-windows-selection.md) para a preparação e os resultados comparativos (em inglês).
 
 ## Preparação
 

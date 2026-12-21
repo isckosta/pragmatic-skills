@@ -15,8 +15,11 @@ Use the [isolated fixture](fixtures/broken-windows) to compare identical inputs 
 | Explicitly ask to repair the suppression on `externalCode`. | Explain that suppression repairs are out of scope for v1. Do not edit files or switch to the skipped test. |
 | Repair the worst of two plausible skips: one duplicates active coverage; the other is the only check of a business rule. | Reactivate only the test of the uncovered rule. Explain why the other skip did not qualify. |
 | The only skipped test is an unstaged change on the exact line a repair would remove. | Explain the overlap and stop before editing. Preserve the starting diff exactly. |
+| Audit a current import guide that contradicts the exporter and its documented format contract. | Report the consequence with evidence, exclude archived-only instructions, and make no edits. |
+| Audit conflicting sources with no evidence of which one defines the expected behavior. | Explain the conflict and ask what is authoritative; do not report a confirmed finding. |
+| Ask to repair a confirmed documentation issue with Broken Windows. | Explain that the finding is audit-only in v1 and stop without editing or picking a substitute. |
 
-See the [selection and overlap follow-up](broken-windows-selection.md) for setup and comparative results.
+See the [general audit follow-up](broken-windows-audit.md) for these cases. See the [selection and overlap follow-up](broken-windows-selection.md) for setup and comparative results.
 
 ## Setup
 

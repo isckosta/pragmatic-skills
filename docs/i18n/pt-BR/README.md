@@ -10,14 +10,14 @@ Cada skill transforma um princípio de engenharia em instruções que um agente 
 
 [**Broken Windows**](../../../skills/broken-windows/SKILL.md) é a primeira skill do Pragmatic Skills. Ela ajuda a identificar problemas que, se aceitos sem justificativa, enfraquecem um padrão importante do projeto ou incentivam a repetição de um atalho.
 
-Um teste pulado sem explicação, por exemplo, pode deixar a suíte verde mesmo quando uma regra importante não está mais sendo verificada. Testes desativados e diagnósticos suprimidos sem justificativa verificável são os primeiros sinais cobertos pelo desenho da v1, não os limites do conceito.
+Um teste pulado sem explicação, por exemplo, pode deixar a suíte verde mesmo quando uma regra importante não está mais sendo verificada. A auditoria também pode apontar uma regra de negócio ignorada, um erro engolido, um diagnóstico suprimido ou uma instrução incorreta na documentação, desde que haja evidência do padrão esperado e do impacto.
 
 | Modo | Exemplo de pedido | Resultado esperado |
 | --- | --- | --- |
 | Auditoria | “Use a Broken Windows para auditar este módulo.” | Até três achados priorizados, com localização, evidência e impacto. Nenhum arquivo é alterado. |
 | Reparo | “Use a Broken Windows para reparar a pior janela deste módulo.” | Uma única correção, com a menor mudança suficiente. Se não for possível validá-la sem mudar o contrato do produto, o agente desfaz só a própria tentativa e explica o motivo. |
 
-Encontrar uma janela fora do escopo não autoriza auditá-la nem repará-la. Na v1, testes desativados podem ser reparados; supressões de diagnóstico podem apenas ser auditadas.
+Encontrar uma janela fora do escopo não autoriza auditá-la nem repará-la. Na v1, só testes pulados ou desativados podem ser reparados. Outros achados entram apenas na auditoria.
 
 ### Relação com o Minimal Diff
 

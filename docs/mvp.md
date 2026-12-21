@@ -11,7 +11,7 @@ Deliver a standalone skill explicitly invoked for an audit or a repair. No Coinc
 - **Audit:** read only. Report zero to three findings ranked by project impact, with location, evidence, and consequence. Do not flag a style preference or an exception with a verifiable justification.
 - **Repair:** address only the requested window or the highest-ranked finding, depending on the request. Preserve the product contract and pre-existing changes. If the attempted repair fails verification, cannot be verified, or depends on an uncertain business rule, undo only the attempt, explain why, and stop without choosing another target.
 - **Ordinary task:** finding an out-of-scope broken window does not authorize an audit or repair.
-- **V1 signals:** disabled tests and diagnostic suppressions, both without verifiable justification. These signals limit initial coverage, not the definition of a broken window. Diagnostic suppressions are audit-only. If no window is confirmed or if the selected window is audit-only, stop without editing or picking a substitute.
+- **V1 coverage:** the audit is not limited to a fixed list of issue types. Require evidence of the expected rule, the departure, and the impact. Only skipped or disabled tests are eligible for repair. If no window is confirmed or the selected window is audit-only, stop without editing or picking a substitute.
 
 ## Work sequence
 

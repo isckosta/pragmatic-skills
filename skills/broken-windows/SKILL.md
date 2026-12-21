@@ -1,11 +1,11 @@
 ---
 name: broken-windows
-description: Use when the user explicitly requests a Broken Windows audit or asks to repair a broken window in existing code, including unjustified disabled tests or suppressed diagnostics. Do not use for unrelated tasks.
+description: Use when the user explicitly requests a Broken Windows audit or asks to repair a broken window in an existing project. Do not use for unrelated tasks.
 ---
 
 # Broken Windows
 
-A broken window is a visible problem that, when accepted without good reason, weakens an important standard or sets a precedent for repeating a shortcut. The definition is broad; in this version, look only for skipped or disabled tests and suppressed diagnostics without verifiable justification.
+A broken window is a visible problem that, when accepted without good reason, weakens an important standard or sets a precedent for repeating a shortcut. An audit can consider any evidenced case in the requested scope. Unjustified test skips, hidden diagnostics, skipped business checks, silently ignored errors, and misleading documentation are examples, not a checklist.
 
 ## Choose the mode from the request
 
@@ -15,15 +15,17 @@ A broken window is a visible problem that, when accepted without good reason, we
 
 ## Identify and prioritize
 
-1. Confirm the occurrence in code, tests, or configuration. Check whether a traceable justification covers that specific exception. A valid justification excludes the finding; an assumption about its history is not evidence.
-2. Determine which safeguard is missing and who relies on it. For a skipped test, check in-scope active tests for the same behavior under equivalent inputs, conditions, and assertions. Equivalent coverage or a justified conditional skip is not a confirmed finding; partial overlap is not equivalent. If you cannot substantiate the missing safeguard or the impact, do not report the item as confirmed.
-3. Rank confirmed findings by the consequence of the missing safeguard. If consequences are comparable, prefer the finding with stronger evidence that the shortcut is likely to spread. If the worst repair is still tied on the evidence, ask which window to repair and do not edit.
-4. For an audit, return **up to three findings** in priority order: **location → evidence → missing check or impact → next step**. If there are no confirmed findings, say so and stop.
+Apply the same evidence threshold in audit and repair. A mismatch alone is not a confirmed window when the expected rule is still unknown.
+
+1. Locate the issue and cite evidence for the expected rule or standard and how the current state departs from it. Use in-scope sources such as project documentation, tests, and code. An exception with a traceable justification is not a finding. If sources conflict and you cannot establish the expected behavior, ask for clarification instead of treating the issue as confirmed.
+2. Determine what protection, behavior, or standard is weakened and who relies on it. For a skipped test, check in-scope active tests for the same behavior under equivalent inputs, conditions, and assertions. Equivalent coverage or a justified conditional skip is not a confirmed finding; partial overlap is not equivalent. If you cannot substantiate the departure or its impact, do not report the item as confirmed.
+3. Rank confirmed findings by the consequence of the departure. If consequences are comparable, prefer the finding with stronger evidence that the shortcut is likely to spread. If the worst repair is still tied on the evidence, ask which window to repair and do not edit.
+4. For an audit, return **up to three findings** in priority order: **location → expected rule and evidence of departure → concrete impact → next step**. If there are no confirmed findings, say so and stop.
 
 ## Repair exactly one window
 
 - If there is no confirmed window to repair, report that and stop without editing.
-- Diagnostic suppressions are audit-only in v1. If the requested or highest-ranked window is a suppression, explain that limit and stop without editing or selecting a substitute.
+- In v1, only skipped or disabled tests are eligible for repair. All other findings are audit-only. If the requested or highest-ranked window is audit-only, explain the limit and stop without editing or selecting a substitute.
 
 1. Before editing, record the starting changes in affected files, including staged and unstaged changes. Stop if the repair would alter pre-existing work or could not be undone separately. Check that you can run the test safely with the needed dependencies and isolated side effects; if that is not possible, stop before editing or running an unsafe check. Re-enable only the selected test. Preserve its assertions, inputs, and setup.
 2. Run the relevant check and confirm it actually exercised the restored safeguard. A test that still skips does not verify the repair. Compare the final diff with the starting changes and check that the only new change is the authorized repair.
