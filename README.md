@@ -6,7 +6,7 @@ Cada skill transforma um princípio de engenharia em instruções que um agente 
 
 ## Broken Windows
 
-**Broken Windows** será a primeira skill implementada no Pragmatic Skills. Ela ajuda a identificar problemas que, se aceitos sem justificativa, enfraquecem um padrão importante do projeto ou incentivam a repetição de um atalho.
+[**Broken Windows**](skills/broken-windows/SKILL.md) é a primeira skill do Pragmatic Skills. Ela ajuda a identificar problemas que, se aceitos sem justificativa, enfraquecem um padrão importante do projeto ou incentivam a repetição de um atalho.
 
 Um teste pulado sem explicação, por exemplo, pode deixar a suíte verde mesmo quando uma regra importante não está mais sendo verificada. Testes desativados e diagnósticos suprimidos sem justificativa verificável são os primeiros sinais cobertos pelo desenho da v1, não os limites do conceito.
 
@@ -25,7 +25,7 @@ O [Minimal Diff](https://github.com/isckosta/minimal-diff) é uma skill compleme
 
 ## Estado do projeto
 
-O repositório contém o [desenho da primeira versão](docs/mvp.md) e os [cenários de avaliação](evals/broken-windows.md). O `SKILL.md` ainda não foi publicado, os cenários ainda não foram executados e não há versão instalável.
+A primeira versão experimental está disponível em [`skills/broken-windows/SKILL.md`](skills/broken-windows/SKILL.md). Para usá-la, disponibilize o arquivo ao seu agente e peça explicitamente uma auditoria ou um reparo. Consulte o [desenho da primeira versão](docs/mvp.md) e os [cenários de avaliação](evals/broken-windows.md). Ainda não há instalador nem resultados comparativos com agentes.
 
 ## Como contribuir
 
