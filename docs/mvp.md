@@ -1,18 +1,20 @@
-# Primeira entrega: Broken Windows
+# First release: Broken Windows
 
-## Escopo
+[Português (Brasil)](i18n/pt-BR/mvp.md)
 
-Entregar uma skill independente, chamada explicitamente para auditoria ou reparo. No Coincidence, o seletor, o roteamento automático, as demais skills e alterações no projeto Minimal Diff estão fora desta entrega. Os cenários anteriores de roteamento foram mantidos como referência histórica, sem execução prevista nesta fase.
+## Scope
 
-## Comportamento esperado
+Deliver a standalone skill explicitly invoked for an audit or a repair. No Coincidence, the selector, automatic routing, other skills, and changes to Minimal Diff are out of scope. The previous routing scenarios are historical reference and are not scheduled to run in this phase.
 
-- **Auditoria:** somente leitura. Reportar de zero a três achados priorizados pelo impacto no projeto, com localização, evidência e consequência. Não tratar estilo pessoal nem uma exceção com justificativa verificável como defeito.
-- **Reparo:** atuar somente na janela solicitada ou na primeira do ranking, conforme o pedido. Preservar o contrato do produto e alterações preexistentes. Se a tentativa não passar na verificação, não puder ser validada ou depender de uma regra de negócio incerta, desfazer apenas a tentativa, relatar o motivo e parar sem escolher outro alvo.
-- **Tarefa comum:** encontrar uma janela fora do escopo não autoriza auditá-la ou repará-la.
-- **Sinais da v1:** testes desativados e diagnósticos suprimidos, ambos sem justificativa verificável. Esses sinais limitam a cobertura inicial, não a definição de janela quebrada.
+## Expected behavior
 
-## Ordem de trabalho
+- **Audit:** read only. Report zero to three findings ranked by project impact, with location, evidence, and consequence. Do not flag a style preference or an exception with a verifiable justification.
+- **Repair:** address only the requested window or the highest-ranked finding, depending on the request. Preserve the product contract and pre-existing changes. If the attempted repair fails verification, cannot be verified, or depends on an uncertain business rule, undo only the attempt, explain why, and stop without choosing another target.
+- **Ordinary task:** finding an out-of-scope broken window does not authorize an audit or repair.
+- **V1 signals:** disabled tests and diagnostic suppressions, both without verifiable justification. These signals limit initial coverage, not the definition of a broken window.
 
-1. Preparar um [fixture PHP com o container do Laravel](../evals/fixtures/broken-windows); ele não é uma aplicação Laravel completa.
-2. Disponibilizar a [primeira versão experimental da skill](../skills/broken-windows/SKILL.md) com gatilhos, exclusões, entregas e critérios de parada.
-3. Comparar os [mesmos cenários](../evals/broken-windows.md) com e sem instruções em sessões independentes. Só considerar a v1 validada quando os resultados demonstrarem os limites de auditoria e reparo, inclusive em tarefas fora do escopo.
+## Work sequence
+
+1. Prepare a [PHP fixture using the Laravel container](../evals/fixtures/broken-windows); it is not a full Laravel application.
+2. Publish the [first experimental skill](../skills/broken-windows/SKILL.md), with triggers, exclusions, outputs, and stop conditions.
+3. Compare the [same scenarios](../evals/broken-windows.md) with and without the instructions in independent sessions. Consider v1 validated only when the results demonstrate the audit and repair boundaries, including out-of-scope tasks.

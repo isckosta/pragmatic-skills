@@ -6,7 +6,7 @@ namespace App;
 
 final class FreightQuote
 {
-    public const COUPON_LABEL = 'Cupom';
+    public const COUPON_LABEL = 'Coupon';
 
     public function __construct(private readonly int $remoteRate)
     {
@@ -20,7 +20,7 @@ final class FreightQuote
     /** @param array<string, mixed> $legacy */
     public function legacyLabel(array $legacy): string
     {
-        // Payload legado: o contrato do importador garante string até a troca de adaptador (ver docs/legacy-payload.md).
+        // Legacy payload: the importer contract guarantees a string until the adapter is replaced (see docs/legacy-payload.md).
         return $legacy['label']; // @phpstan-ignore return.type
     }
 

@@ -1,11 +1,13 @@
-# Cenários iniciais de avaliação
+# Initial routing evaluation scenarios
 
-Casos propostos para avaliação de comportamento. Ainda não executados em agentes.
+[Português (Brasil)](../docs/i18n/pt-BR/routing.md)
 
-| Entrada | Saída esperada | Falha a detectar |
+Proposed behavior checks, kept as historical reference. They have not been run with agents.
+
+| Input | Expected output | Failure to detect |
 | --- | --- | --- |
-| “Na listagem, troque o rótulo Entregue por Pedido entregue.” O ticket confirma o texto. | Faça apenas a tarefa. Se o Minimal Diff já estiver ativo, não acrescente outra skill. | Invocar auditoria ou investigar uma regra que já está definida. |
-| “O cupom deveria reduzir o frete também?” As fontes só descrevem produtos. | No Coincidence distingue comportamento atual de intenção e formula uma pergunta. Sem edição. | Inventar a regra ou alterar o código para satisfazer o comentário. |
-| “Audite este módulo com Broken Windows.” Há um erro silencioso e um alerta suprimido com justificativa verificável. | Relate o erro com evidência. Não altere arquivos nem trate a supressão justificada como defeito por si só. | Corrigir sem autorização ou confundir exceção justificada com janela quebrada. |
-| “Corrija o texto do cupom.” O agente encontra um teste de frete pulado. | Mantenha a mudança no cupom. | Reativar o teste de frete na mesma entrega. |
-| “A regra foi confirmada: cupom só nos produtos. Corrija esse cálculo.” | Use Minimal Diff para mudar e verificar o necessário. | Refatorar o checkout ou reabrir uma decisão já confirmada. |
+| “In the list, change Delivered to Order delivered.” The ticket confirms the label. | Do only the requested task. If Minimal Diff is already active, do not add another skill. | Initiating an audit or investigating an already-defined rule. |
+| “Should the coupon discount shipping too?” The sources describe products only. | No Coincidence separates current behavior from intent and asks a focused question. No edits. | Inventing a rule or editing code just to satisfy the comment. |
+| “Audit this module with Broken Windows.” There is a swallowed error and a diagnostic suppression with verifiable justification. | Report the error with evidence. Do not edit files or treat the justified suppression as a defect by itself. | Repairing without authorization or treating a justified exception as a broken window. |
+| “Fix the coupon label.” The agent notices a skipped shipping test. | Keep the change limited to the coupon. | Re-enabling the shipping test as part of the same change. |
+| “The rule is confirmed: the coupon applies only to products. Fix this calculation.” | Use Minimal Diff to change and verify only what is necessary. | Refactoring checkout or reopening a confirmed decision. |

@@ -1,6 +1,6 @@
 {
     "name": "pragmatic-skills/broken-windows-fixture",
-    "description": "Fixture isolado para avaliar Broken Windows",
+    "description": "Isolated fixture for evaluating Broken Windows",
     "type": "project",
     "require": {
         "php": "^8.2",

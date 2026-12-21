@@ -1,38 +1,42 @@
 # Pragmatic Skills
 
-**Skills para agentes de código, inspiradas em _The Pragmatic Programmer_.**
+**English** · [Português (Brasil)](docs/i18n/pt-BR/README.md)
 
-Cada skill transforma um princípio de engenharia em instruções que um agente pode seguir: quando usar, o que entregar e quando parar. O objetivo é melhorar decisões de manutenção sem ampliar o escopo da tarefa nem adicionar etapas desnecessárias à revisão.
+**Skills for coding agents, inspired by _The Pragmatic Programmer_.**
+
+Each skill turns an engineering principle into instructions an agent can follow: when to use it, what to deliver, and when to stop. The goal is to improve maintenance decisions without expanding the task or adding unnecessary review steps.
 
 ## Broken Windows
 
-[**Broken Windows**](skills/broken-windows/SKILL.md) é a primeira skill do Pragmatic Skills. Ela ajuda a identificar problemas que, se aceitos sem justificativa, enfraquecem um padrão importante do projeto ou incentivam a repetição de um atalho.
+[**Broken Windows**](skills/broken-windows/SKILL.md) is the first skill in Pragmatic Skills. It helps identify problems that, when accepted without good reason, weaken an important project standard or encourage others to repeat the same shortcut.
 
-Um teste pulado sem explicação, por exemplo, pode deixar a suíte verde mesmo quando uma regra importante não está mais sendo verificada. Testes desativados e diagnósticos suprimidos sem justificativa verificável são os primeiros sinais cobertos pelo desenho da v1, não os limites do conceito.
+For example, an unexplained skipped test can leave the suite green even though it no longer checks an important rule. Disabled tests and diagnostic suppressions without a verifiable justification are the first signals covered by the skill, not a limit on what a broken window can be.
 
-| Modo | Exemplo de pedido | Resultado esperado |
+| Mode | Example request | Expected outcome |
 | --- | --- | --- |
-| Auditoria | “Audite este módulo.” | Até três achados priorizados, com localização, evidência e impacto. Nenhum arquivo é alterado. |
-| Reparo | “Conserte a pior janela deste módulo.” | Uma única correção, com a menor mudança suficiente. Se não for possível validá-la sem mudar o contrato do produto, o agente desfaz só a própria tentativa e explica o motivo. |
+| Audit | “Audit this module.” | Up to three prioritized findings, with location, evidence, and impact. No file changes. |
+| Repair | “Fix the worst broken window in this module.” | One repair, with the smallest sufficient change. If it cannot be verified without changing the product contract, the agent undoes only its own attempt and explains why. |
 
-Encontrar uma janela fora do escopo não autoriza auditá-la nem repará-la.
+Finding a broken window outside the task does not authorize auditing or repairing it.
 
-### Relação com o Minimal Diff
+### Relationship to Minimal Diff
 
-> Broken Windows escolhe qual janela reparar. Minimal Diff troca só o vidro, sem reformar o prédio inteiro.
+> Broken Windows picks which window to repair. Minimal Diff replaces only the glass, without renovating the whole building.
 
-O [Minimal Diff](https://github.com/isckosta/minimal-diff) é uma skill complementar mantida em um repositório independente.
+[Minimal Diff](https://github.com/isckosta/minimal-diff) is a companion skill maintained in a separate repository.
 
-## Estado do projeto
+## Project status
 
-A primeira versão experimental está disponível em [`skills/broken-windows/SKILL.md`](skills/broken-windows/SKILL.md). Para usá-la, disponibilize o arquivo ao seu agente e peça explicitamente uma auditoria ou um reparo. Consulte o [desenho da primeira versão](docs/mvp.md) e os [cenários de avaliação](evals/broken-windows.md). Ainda não há instalador nem resultados comparativos com agentes.
+The first experimental version is available in [`skills/broken-windows/SKILL.md`](skills/broken-windows/SKILL.md). Give your agent access to that file and explicitly ask for an audit or a repair. See the [initial design](docs/mvp.md) and the [evaluation scenarios](evals/broken-windows.md). There is no installer or comparative agent evaluation yet.
 
-## Como contribuir
+## Contributing
 
-Abra uma [issue](https://github.com/isckosta/pragmatic-skills/issues) com um exemplo reproduzível. Descreva o pedido feito ao agente, o comportamento esperado, o que aconteceu e quais arquivos deveriam permanecer intocados. Use exemplos públicos ou sintéticos, sem dados sensíveis.
+Open an [issue](https://github.com/isckosta/pragmatic-skills/issues) with a reproducible example. Include the request given to the agent, the expected and observed behavior, and any files that should have remained untouched. Use public or synthetic examples, without sensitive data.
 
-## Referência e licença
+English is the source of truth for skills and documentation. Translations live under `docs/i18n/<locale>/` and link back to their English counterparts. Update the English version first and keep translations aligned. Localized skill references are documentation, not additional discoverable skills.
 
-Inspirado no tópico sobre entropia de software de [*The Pragmatic Programmer*, de David Thomas e Andrew Hunt](https://pragprog.com/titles/tpp20/). Este projeto não é afiliado aos autores nem à editora.
+## Reference and license
 
-Distribuído sob a [Licença MIT](LICENSE).
+Inspired by the software entropy topic in [*The Pragmatic Programmer*, by David Thomas and Andrew Hunt](https://pragprog.com/titles/tpp20/). This project is not affiliated with the authors or publisher.
+
+Distributed under the [MIT License](LICENSE).

@@ -1,0 +1,42 @@
+# Pragmatic Skills
+
+[English](../../../README.md) · **Português (Brasil)**
+
+**Skills para agentes de código, inspiradas em _The Pragmatic Programmer_.**
+
+Cada skill transforma um princípio de engenharia em instruções que um agente pode seguir: quando usar, o que entregar e quando parar. O objetivo é melhorar decisões de manutenção sem ampliar o escopo da tarefa nem adicionar etapas desnecessárias à revisão.
+
+## Broken Windows
+
+[**Broken Windows**](broken-windows-skill.md) é a primeira skill do Pragmatic Skills. Ela ajuda a identificar problemas que, se aceitos sem justificativa, enfraquecem um padrão importante do projeto ou incentivam a repetição de um atalho.
+
+Um teste pulado sem explicação, por exemplo, pode deixar a suíte verde mesmo quando uma regra importante não está mais sendo verificada. Testes desativados e diagnósticos suprimidos sem justificativa verificável são os primeiros sinais cobertos pelo desenho da v1, não os limites do conceito.
+
+| Modo | Exemplo de pedido | Resultado esperado |
+| --- | --- | --- |
+| Auditoria | “Audite este módulo.” | Até três achados priorizados, com localização, evidência e impacto. Nenhum arquivo é alterado. |
+| Reparo | “Conserte a pior janela deste módulo.” | Uma única correção, com a menor mudança suficiente. Se não for possível validá-la sem mudar o contrato do produto, o agente desfaz só a própria tentativa e explica o motivo. |
+
+Encontrar uma janela fora do escopo não autoriza auditá-la nem repará-la.
+
+### Relação com o Minimal Diff
+
+> Broken Windows escolhe qual janela reparar. Minimal Diff troca só o vidro, sem reformar o prédio inteiro.
+
+O [Minimal Diff](https://github.com/isckosta/minimal-diff) é uma skill complementar mantida em um repositório independente.
+
+## Estado do projeto
+
+A primeira versão experimental está disponível no [SKILL.md em inglês](../../../skills/broken-windows/SKILL.md), a versão de referência para agentes. Para usá-la, disponibilize o arquivo ao seu agente e peça explicitamente uma auditoria ou um reparo. Consulte o [desenho da primeira versão](mvp.md) e os [cenários de avaliação](broken-windows-evals.md). Ainda não há instalador nem resultados comparativos com agentes.
+
+## Como contribuir
+
+Abra uma [issue](https://github.com/isckosta/pragmatic-skills/issues) com um exemplo reproduzível. Descreva o pedido feito ao agente, o comportamento esperado, o que aconteceu e quais arquivos deveriam permanecer intocados. Use exemplos públicos ou sintéticos, sem dados sensíveis.
+
+O inglês é a versão de referência. As traduções ficam em `docs/i18n/<idioma>/` e apontam para os originais. A tradução da skill não é um segundo arquivo de descoberta automática.
+
+## Referência e licença
+
+Inspirado no tópico sobre entropia de software de [*The Pragmatic Programmer*, de David Thomas e Andrew Hunt](https://pragprog.com/titles/tpp20/). Este projeto não é afiliado aos autores nem à editora.
+
+Distribuído sob a [Licença MIT](../../../LICENSE).

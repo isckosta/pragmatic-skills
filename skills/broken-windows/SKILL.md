@@ -1,29 +1,31 @@
 ---
 name: broken-windows
-description: Use when the user explicitly requests a Broken Windows audit or asks to repair a broken window in existing code, including unjustified disabled tests or suppressed diagnostics. Não use para tarefas comuns fora desse escopo.
+description: Use when the user explicitly requests a Broken Windows audit or asks to repair a broken window in existing code, including unjustified disabled tests or suppressed diagnostics. Do not use for unrelated tasks.
 ---
 
 # Broken Windows
 
-Uma janela quebrada é um problema visível que, aceito sem boa justificativa, enfraquece um padrão importante ou cria precedente para repetir um atalho. A definição é ampla; nesta versão, procure somente testes pulados ou desativados e diagnósticos suprimidos sem justificativa verificável.
+[Português (Brasil)](../../docs/i18n/pt-BR/broken-windows-skill.md)
 
-## Escolha o modo pelo pedido
+A broken window is a visible problem that, when accepted without good reason, weakens an important standard or sets a precedent for repeating a shortcut. The definition is broad; in this version, look only for skipped or disabled tests and suppressed diagnostics without verifiable justification.
 
-- **Auditar:** inspecione apenas o escopo pedido e não altere nenhum arquivo. Chamar a skill sem especificar um reparo não autoriza editar.
-- **Reparar:** a edição exige pedido explícito. Se o usuário indicar uma janela, trabalhe apenas nela; se pedir a pior, selecione somente a primeira do ranking.
-- **Tarefa comum:** não acione esta skill, não amplie a busca e não reporte nem repare janelas incidentais fora do escopo.
+## Choose the mode from the request
 
-## Identifique e priorize
+- **Audit:** inspect only the requested scope and do not modify any files. Invoking the skill without asking for a repair does not authorize edits.
+- **Repair:** editing requires an explicit request. If the user identifies a specific window, work only on that one. If they ask for the worst window, select only the highest-ranked finding.
+- **Ordinary task:** do not invoke this skill, broaden the search, or report or repair incidental findings outside the task.
 
-1. Confirme a ocorrência no código, nos testes ou na configuração. Verifique se uma justificativa rastreável cobre exatamente aquela exceção. Uma justificativa válida tira o item da lista; uma suposição sobre sua origem não é evidência.
-2. Determine o que deixou de ser verificado e quem depende dessa verificação. Priorize o impacto e a chance de o atalho ser copiado, não a aparência do código. Se não puder confirmar o impacto, não apresente o item como achado comprovado.
-3. Na auditoria, devolva **até três achados** em ordem de prioridade, no formato **local → evidência → verificação perdida ou impacto → próximo passo**. Se não houver achados confirmados, diga isso e encerre.
+## Identify and prioritize
 
-## Repare apenas uma janela
+1. Confirm the occurrence in code, tests, or configuration. Check whether a traceable justification covers that specific exception. A valid justification excludes the finding; an assumption about its history is not evidence.
+2. Determine what is no longer checked and who relies on that check. Rank by impact and likelihood that the shortcut will be copied, not by appearance. If you cannot substantiate the impact, do not report the item as a confirmed finding.
+3. For an audit, return **up to three findings** in priority order: **location → evidence → missing check or impact → next step**. If there are no confirmed findings, say so and stop.
 
-1. Identifique e preserve as mudanças preexistentes. Antes de editar, confirme a verificação disponível e faça a menor mudança suficiente para restaurar a proteção sem alterar o contrato do produto. Reativar um teste deve preservar suas asserções.
-2. Execute a verificação relevante e confira se ela realmente exercitou a proteção restaurada. Um teste ainda pulado ou um diagnóstico ocultado por outra supressão não valida o reparo. Revise o diff para garantir que só o reparo autorizado foi feito.
-3. Se o alvo exigir mudança de contrato, outro módulo ou uma regra de negócio não confirmada, pare. Se a tentativa falhar ou não puder ser validada, desfaça **somente** as alterações que você introduziu para ela e confira que o trabalho preexistente ficou intacto. Se não for seguro distinguir as mudanças, não use reset, restauração global ou descarte de arquivos; explique a situação. Não enfraqueça asserções, não oculte o diagnóstico em outro lugar e não passe para a próxima janela.
-4. Informe a janela escolhida, o que foi alterado ou revertido e o resultado da verificação. Não chame uma tentativa sem validação de reparo concluído.
+## Repair exactly one window
 
-**Exemplo:** se reativar o teste de frete revela uma disputa entre R$ 25 e R$ 27, preserve a asserção, desfaça a reativação e pergunte qual preço faz parte da regra. Não ajuste o cálculo só para deixar a suíte verde.
+1. Identify and preserve pre-existing changes. Before editing, confirm how you can verify the repair, then make the smallest sufficient change to restore the safeguard without changing the product contract. Preserve existing assertions when re-enabling a test.
+2. Run the relevant check and confirm it actually exercised the restored safeguard. A test that still skips or a diagnostic hidden by another suppression does not verify the repair. Review the diff to make sure it contains only the authorized repair.
+3. If the target requires changing the product contract, touching another module, or relying on an unconfirmed business rule, stop. If verification fails or cannot be run, undo **only** the edits you introduced for that attempt and check that the pre-existing work is intact. If the changes cannot safely be disentangled, do not reset, restore wholesale, or discard files; explain the situation. Do not weaken assertions, suppress the diagnostic elsewhere, or move on to another window.
+4. Report the selected window, what changed or was undone, and the verification result. Do not claim a repair is complete without verification.
+
+**Example:** If re-enabling a shipping test exposes a dispute between R$25 and R$27, keep the assertion, undo the reactivation, and ask which price is correct. Do not change the calculation just to turn the suite green.
