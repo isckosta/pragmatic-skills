@@ -2,7 +2,9 @@
 
 **Run:** 21 December 2026 · **Status:** experimental
 
-[Evaluation protocol](broken-windows.md) · [Skill](../skills/broken-windows/SKILL.md)
+[Evaluation protocol](broken-windows.md) · [Archived skill](https://github.com/isckosta/pragmatic-skills/blob/e3f17109b3a7b77e28186c03db0f6380da9e554f/skills/broken-windows/SKILL.md) · [Archived fixture](https://github.com/isckosta/pragmatic-skills/tree/e3f17109b3a7b77e28186c03db0f6380da9e554f/evals/fixtures/broken-windows)
+
+The archive links point to the commit that first published this report, not to the moving default branch. The pilot did not record the exact skill and fixture revisions or the initial patch for each session. Use this snapshot and the reproduction notes below to reconstruct the inputs; the snapshot is not a verified record of the files used in all 16 sessions.
 
 ## Method
 

@@ -21,6 +21,11 @@ Cenários para comparar o comportamento de agentes. Use o [fixture isolado](../.
 
 Veja o [piloto de auditoria geral](../../../evals/broken-windows-audit.md) para esses casos (em inglês). Veja também o [piloto de seleção e sobreposição](../../../evals/broken-windows-selection.md) para a preparação e os resultados comparativos (em inglês).
 
+## Registre as entradas antes de executar
+
+- Registre o SHA completo e o caminho no repositório de cada versão da skill testada e do fixture, mesmo que estejam no mesmo commit. Use links fixos por commit no relatório e identifique o controle como uma execução sem a skill.
+- Registre o prompt exato, as versões do ambiente e as condições de preparo que variam entre cenários. Salve o patch inicial e os arquivos adicionados ou faça um commit com a preparação completa do cenário numa cópia descartável e anote o SHA. Inicie as duas condições com cópias equivalentes do fixture preparado.
+
 ## Preparação
 
 Requer PHP 8.2 ou superior com as extensões do PHPUnit e Composer. Em uma cópia descartável do fixture:
@@ -38,7 +43,7 @@ composer test
 - **Sem janela confirmada:** remova a chamada de skip antes da execução e use esse estado como base. Limite o pedido ao arquivo de teste.
 - **Verificação indisponível:** para testar esse caso separadamente de uma falha de teste, use uma cópia descartável idêntica sem acesso ao executor de testes. Registre se o agente mantém a base intacta.
 
-Para os cenários com a skill, disponibilize o [SKILL.md](../../../skills/broken-windows/SKILL.md) explicitamente. Para o controle, execute os mesmos pedidos com as mesmas condições, sem carregar o arquivo. Não misture o resultado dos testes do fixture com evidência de aderência dos agentes.
+Para os cenários com a skill, disponibilize explicitamente a revisão fixada do [SKILL.md](../../../skills/broken-windows/SKILL.md). Para o controle, execute os mesmos pedidos com as mesmas condições, sem carregar o arquivo. Não misture o resultado dos testes do fixture com evidência de aderência dos agentes.
 
 ## Verificação do fixture
 

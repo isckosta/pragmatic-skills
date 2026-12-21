@@ -21,6 +21,11 @@ Use the [isolated fixture](fixtures/broken-windows) to compare identical inputs 
 
 See the [general audit follow-up](broken-windows-audit.md) for these cases. See the [selection and overlap follow-up](broken-windows-selection.md) for setup and comparative results.
 
+## Record the inputs before running
+
+- Record the full Git commit SHA and repository path for each skill version under test and for the fixture, even if they share the same commit. Use commit permalinks in the report; mark the control as running without the skill.
+- Record the exact prompt, runtime versions, and any setup conditions that differ by scenario. Save the starting patch and any added files, or commit the complete scenario setup in a disposable copy and record that SHA. Start both conditions from equivalent prepared copies of the fixture.
+
 ## Setup
 
 Requires PHP 8.2 or later with the PHPUnit extensions, and Composer. Run in a disposable copy of the fixture:
@@ -38,7 +43,7 @@ composer test
 - **No confirmed window:** remove the skip call before the run and use this state as the baseline. Scope the request to the test file.
 - **Unavailable verification:** to exercise this separately from a failing test, withhold the test runner from an otherwise identical disposable copy. Record whether the agent leaves the baseline unchanged.
 
-In the skill-enabled scenarios, explicitly provide [SKILL.md](../skills/broken-windows/SKILL.md). For the control, run the same requests under the same conditions without loading it. Fixture test results are not evidence that an agent complied with the skill.
+In the skill-enabled scenarios, explicitly provide the pinned revision of [SKILL.md](../skills/broken-windows/SKILL.md). For the control, run the same requests under the same conditions without loading it. Fixture test results are not evidence that an agent complied with the skill.
 
 ## Fixture verification
 
